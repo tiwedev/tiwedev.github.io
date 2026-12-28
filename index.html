@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#087fbd">
+  <meta name="description" content="Eine persönliche Bewerbung von Till für das KI Enablement Team.">
+  <title>Hi, ich bin Till</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #087fbd;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+
+    .messages {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: clamp(20px, 3vw, 48px) clamp(20px, 3vw, 48px) 90px;
+    }
+
+    .message, .typing {
+      max-width: 1000px;
+      padding: .5em .8em;
+      border-radius: 1.4em;
+      background: #fff;
+      color: #075a86;
+      font-size: clamp(22px, 3vw, 44px);
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .message[hidden] { display: none; }
+    .message p { margin: 0; }
+    .message { scroll-margin-bottom: 50px; }
+    .message a { color: #0077bd; text-underline-offset: .1em; }
+    .message a:focus-visible { outline: 3px solid #ffc95e; outline-offset: 4px; }
+    .message.is-visible { animation: arrive .4s ease both; }
+    .typing { display: flex; align-items: center; gap: .2em; height: 2.3em; }
+    .typing span { width: .3em; height: .3em; border-radius: 50%; background: #87b9d1; animation: typing 1s ease-in-out infinite; }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+      30% { transform: translateY(-.25em); opacity: 1; }
+    }
+
+    .ground { position: fixed; z-index: 1; bottom: 0; width: 100%; height: 35px; pointer-events: none; }
+    .grass { height: 18px; background-color: #8bd62d; background-image: linear-gradient(135deg, transparent 70%, #63b825 70%), linear-gradient(225deg, transparent 70%, #63b825 70%); background-position: 0 9px, 0 9px; background-size: 18px 9px; background-repeat: repeat-x; }
+    .soil { height: 17px; border-top: 4px solid #447f2a; background-color: #805a31; background-image: linear-gradient(45deg, #5c4327 25%, transparent 25%, transparent 75%, #5c4327 75%); background-size: 18px 12px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .message.is-visible, .typing span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="messages" aria-label="Meine Bewerbung">
+    <article class="message"><p>Hi, ich bin Till. 👋</p></article>
+    <article class="message"><p>Als erfahrener Entwickler übernehme ich Verantwortung Ende zu Ende, von der Idee bis zum Betrieb.</p></article>
+    <article class="message"><p>Durch meine Erfahrung weiß ich, wie man Wissen aus Jira, Confluence &amp; Co. für KI nutzbar macht.</p></article>
+    <article class="message"><p>MCP-Server, Agenten und Evals kenne ich aus der Praxis.</p></article>
+    <article class="message"><p>Als Ausbilder und mit UX-Erfahrung befähige ich gern auch Menschen außerhalb der Tech.</p></article>
+    <article class="message"><p>Ich freue mich auf den Austausch. Viele Grüße, Till 🙂</p></article>
+    <article class="message"><p>PS: Sehen Sie sich gerne meinen <a href="https://github.com/tiwedev/ai-platform-starter">AI Platform Starter</a> als Gesprächsgrundlage an.</p></article>
+
+  </main>
+  <div class="ground" aria-hidden="true"><div class="grass"></div><div class="soil"></div></div>
+  <script>
+    "use strict";
+
+    const messages = Array.from(document.querySelectorAll(".message"));
+
+    if (messages.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      messages.forEach((message) => { message.hidden = true; });
+
+      function showMessage(index) {
+        const message = messages[index];
+        const typing = document.createElement("div");
+        typing.className = "typing";
+        typing.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 3; i += 1) {
+          typing.appendChild(document.createElement("span"));
+        }
+
+        message.before(typing);
+        const typingDuration = 650 + message.textContent.trim().length * 40;
+        window.setTimeout(() => {
+          const follow = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80;
+          typing.remove();
+          message.hidden = false;
+          message.classList.add("is-visible");
+          if (follow && message.getBoundingClientRect().bottom > window.innerHeight - 45) {
+            message.scrollIntoView({ behavior: "smooth", block: "end" });
+          }
+          if (index + 1 < messages.length) {
+            window.setTimeout(() => showMessage(index + 1), 250);
+          }
+        }, typingDuration);
+      }
+
+      showMessage(0);
+    }
+  </script>
+</body>
+</html>
